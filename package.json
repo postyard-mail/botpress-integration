@@ -1,0 +1,30 @@
+{
+  "name": "postyard-botpress",
+  "version": "0.1.0",
+  "integrationName": "postyard",
+  "private": true,
+  "description": "Postyard integration for Botpress",
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/botpress-integration/issues",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/botpress-integration.git"
+  },
+  "scripts": {
+    "build": "npx --yes @botpress/cli@7.1.16 build",
+    "check:placeholder": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json hub.md README.md",
+    "check:type": "tsc --noEmit",
+    "bp:deploy": "npm run check:placeholder && npx --yes @botpress/cli@7.1.16 deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@botpress/client": "2.15.0",
+    "@botpress/sdk": "7.2.15"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3"
+  }
+}
